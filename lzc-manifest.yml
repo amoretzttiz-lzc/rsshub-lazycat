@@ -8,7 +8,8 @@ application:
       backend: http://rsshub:1200/
 services:
   rsshub:
-    image: docker.io/diygod/rsshub:2026-12-14
+    # upstream: docker.io/diygod/rsshub:2026-12-15
+    image: docker.io/diygod/rsshub:2026-12-15
     environment:
       - NODE_ENV=production
       - CACHE_TYPE=redis
@@ -24,6 +25,7 @@ services:
       - redis
       - browserless
   browserless:
+    # upstream: ghcr.io/browserless/chromium:v2.6.0
     image: ghcr.io/browserless/chromium:v2.6.0
     environment:
       - TOKEN={{ stable_secret "browserless_token" }}
@@ -34,6 +36,7 @@ services:
       retries: 3
       start_period: 30s
   redis:
+    # upstream: docker.io/library/redis:8.2-alpine
     image: docker.io/library/redis:8.2-alpine
     command: redis-server --appendonly yes
     healthcheck:
